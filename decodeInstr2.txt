@@ -1,0 +1,52 @@
+// Program Name: decodeInstr2.txt
+// Author: Karanveer Singh
+// Date: 11/17/2025
+// Purpose: Decode the ARM instruction E1844006 into binary fields and derive the original assembly.
+
+// Hex Input:
+//     E1844006
+
+
+E = 1110
+1 = 0001
+8 = 1000
+4 = 0100
+4 = 0100
+0 = 0000
+0 = 0000
+6 = 0110
+
+Full binary:
+1110 0001 1000 0100 0100 0000 0000 0110
+
+
+cond     (31–28) = 1110   // AL (always)
+opType   (27–25) = 000    // register Operand2
+opcode   (24–21) = 1000   // ADD instruction
+S        (20)    = 0      // do NOT set flags
+Rn       (19–16) = 0100   // r4
+Rd       (15–12) = 0100   // r4
+Operand2 (11–0)  = 000000000110
+
+since the opTyoe - 000, Operand2 is a register, not an immediate
+Operand2 = 12 bits:
+000000000110
+
+Last 4 bits = 0110 → r6  
+So Operand2 = r6
+
+No shift applied because shift bits = 00000.
+
+
+Instruction type: ADD Rd, Rn, Rm
+
+Rd = r4  
+Rn = r4  
+Rm = r6  
+
+Final decoded assembly:
+ADD r4, r4, r6
+
+
+E1844006  ->  ADD r4, r4, r6
+

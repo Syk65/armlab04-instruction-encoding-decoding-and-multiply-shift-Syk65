@@ -1,0 +1,42 @@
+// Program Name: encodeSUB.txt
+// Author: Karanveer Singh
+// Date: 11/17/25
+// Purpose: encoding sub r4 r5 with 42
+Instruction:
+    SUB r4, r5, #42
+    Meaning: r4 = r5 - 42
+
+
+Field    Bits     Meaning
+cond     31–28    Condition (1110 = always)
+opType   27–25    Immediate operand (001)
+opcode   24–21    SUB opcode (0010)
+S        20       Set flags? (0)
+Rn       19–16    First register (r5 = 0101)
+Rd       15–12    Destination register (r4 = 0100)
+Operand2 11–0     Encoded immediate (#42)
+
+
+42 decimal = 0x2A hex
+42 in 8-bit binary = 00101010
+
+Rotate = 0000 (rotation is not needed)
+
+Operand2 = rotate(4 bits) + imm8(8 bits)
+Operand2 = 0000 00101010
+
+
+cond     = 1110
+opType   = 001
+opcode   = 0010
+S        = 0
+Rn       = 0101
+Rd       = 0100
+Operand2 = 0000 00101010
+
+Full binary before grouping:
+1110 001 0010 0 0101 0100 000000101010
+
+Grouped
+1110 0010 0100 0101 0100 0000 0010 1010
+

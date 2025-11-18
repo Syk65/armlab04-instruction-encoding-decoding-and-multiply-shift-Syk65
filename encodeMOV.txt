@@ -1,0 +1,52 @@
+// Program Name: encodeMOV.txt
+// Author: Karanveer Singh
+// Date: 11/17/2025
+// Purpose: encode the ARM instruction MOV r4, r7 into full 32-bit binary and hex.
+
+// encodeMOV.txt
+
+
+Field      Bits     Meaning
+cond       31–28    Condition (1110 = always)
+opType     27–25    Operand type (000 = register Operand2)
+opcode     24–21    MOV opcode (1101)
+S          20       Set flags (0)
+Rn         19–16    Ignored for MOV (0000)
+Rd         15–12    Destination register (r4 = 0100)
+Operand2   11–0     Register operand (r7)
+
+
+Operand2 (register) = 12 bits:
+000000000111
+(the last 4 bits = 0111 for r7)
+
+cond     = 1110
+opType   = 000
+opcode   = 1101
+S        = 0
+Rn       = 0000
+Rd       = 0100
+Operand2 = 000000000111
+
+Full binary before grouping:
+1110 000 1101 0 0000 0100 000000000111
+
+Grouped into 4-bit chunks:
+1110 0001 1010 0000 0100 0000 0000 0117
+
+
+1110 = E
+0001 = 1
+1010 = A
+0000 = 0
+0100 = 4
+0000 = 0
+0000 = 0
+0111 = 7
+
+Final Hex = E1A04007
+
+FINAL ANSWER ->
+
+MOV r4, r7  ->  E1A04007
+

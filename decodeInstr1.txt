@@ -1,0 +1,57 @@
+// Program Name: decodeInstr1.txt
+// Author: Karanveer Singh
+// Date: 11/17/2025
+// Purpose: decode the ARM instruction E2833004 into binary fields and derive the original assembly.
+
+// Hex Input:
+//     E2833004
+
+
+E    = 1110
+2    = 0010
+8    = 1000
+3    = 0011
+3    = 0011
+0    = 0000
+0    = 0000
+4    = 0100
+
+Full binary:
+1110 0010 1000 0011 0011 0000 0000 0100
+
+
+cond     (31–28) = 1110    // AL (always execute)
+opType   (27–25) = 001     // immediate operand
+opcode   (24–21) = 1000    // ADD instruction
+S        (20)    = 0       // do NOT set condition flags
+Rn       (19–16) = 0011    // r3
+Rd       (15–12) = 0011    // r3
+Operand2 (11–0)  = 000000000100
+
+
+Operand2 format:
+    rotate(4 bits) + imm8(8 bits)
+
+Binary Operand2:
+0000 00000100
+
+rotate = 0000 -> no rotation
+imm8   = 00000100 -> decimal 4
+
+So Operand2 = #4
+
+
+Instruction format:
+ADD Rd, Rn, Operand2
+
+Rd = r3
+Rn = r3
+Operand2 = #4
+
+Final decoded assembly:
+ADD r3, r3, #4
+
+Final answer: 
+
+E2833004  ->  ADD r3, r3, #4
+
